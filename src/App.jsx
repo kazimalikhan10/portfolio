@@ -15,22 +15,27 @@ export default function App() {
   ];
 
   const projects = [
-    {
-      title: "LearnSaathi",
-      description:
-        "AI-powered learning platform with chatbot support, analytics dashboards and study planners.",
-      image: "/project1.jpg",
-    },
-    {
-      title: "CivicFix",
-      description:
-        "Offline-first multilingual civic grievance reporting platform with admin dashboard and issue tracking.",
-      image: "/project2.jpg",
-    },
-  ];
+  {
+    title: "LearnSaathi",
+    description:
+      "AI-powered learning platform with chatbot support, analytics dashboards and study planners.",
+    image: "/project1.png",
+    live: "https://learn-saathi.vercel.app/",
+    github: "https://github.com/Mdfaijan2003/LearnSaathi/tree/Dev-Kazim",
+  },
+
+  {
+    title: "CivicFix",
+    description:
+      "Offline-first multilingual civic grievance reporting platform with admin dashboard and issue tracking.",
+    image: "/project2.png",
+    live: "https://mdfaijan2003.github.io/Code4Cause-SIH2025/",
+    github: "https://mdfaijan2003.github.io/Code4Cause-SIH2025/",
+  },
+];
 
   return (
-    <div className="bg-[#07111F] text-white overflow-x-hidden min-h-screen relative">
+    <div className="bg-[#07111F] text-white min-h-screen relative overflow-hidden">
 
       {/* Background Glow */}
       <div className="absolute top-[-200px] right-[-150px] w-[500px] h-[500px] bg-orange-500/20 blur-[140px] rounded-full"></div>
@@ -135,10 +140,10 @@ export default function App() {
 
             <div className="flex flex-wrap gap-5">
 
-              <button className="bg-orange-400 text-black px-8 py-4 rounded-2xl font-semibold hover:scale-105 transition duration-300 shadow-2xl">
-                View Projects
-              </button>
-
+              <a href="#projects" 
+              className="border border-white/20 hover:bg-white/10 transition duration-300 px-8 py-4 rounded-2xl font-semibold inline-block">
+              View Projects
+              </a>
               <a
                 href="/resume.pdf"
                 download
@@ -296,13 +301,23 @@ export default function App() {
 
                   <div className="flex gap-5">
 
-                    <button className="bg-orange-400 text-black px-6 py-3 rounded-xl font-semibold">
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="bg-orange-400 text-black px-6 py-3 rounded-xl font-semibold inline-block"
+                    >
                       Live Demo
-                    </button>
+                    </a>
 
-                    <button className="border border-white/10 hover:bg-white/10 transition px-6 py-3 rounded-xl font-semibold">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="border border-white/10 hover:bg-white/10 transition px-6 py-3 rounded-xl font-semibold inline-block"
+                    >
                       GitHub
-                    </button>
+                    </a>
 
                   </div>
 
@@ -320,29 +335,193 @@ export default function App() {
       {/* Contact */}
       <section id="contact" className="py-32 px-6">
 
-        <div className="max-w-5xl mx-auto text-center">
+        <div className="max-w-7xl mx-auto">
 
-          <h2 className="text-5xl md:text-6xl font-black mb-10">
-            Let’s Work Together
-          </h2>
+          <div className="text-center mb-20">
 
-          <p className="text-gray-400 text-lg leading-8 mb-16 max-w-2xl mx-auto">
-            Open to internships, collaborations and frontend development opportunities.
-          </p>
+            <h2 className="text-5xl md:text-6xl font-black mb-6">
+              Let’s Work Together
+            </h2>
 
-          <div className="flex flex-wrap justify-center gap-6">
+            <p className="text-gray-400 text-lg leading-8 max-w-2xl mx-auto">
+              Open to internships, collaborations and frontend development opportunities.
+            </p>
 
-            <button className="bg-orange-400 text-black px-8 py-4 rounded-2xl font-semibold hover:scale-105 transition duration-300">
-              Email Me
-            </button>
+          </div>
 
-            <button className="border border-white/10 hover:bg-white/10 transition px-8 py-4 rounded-2xl font-semibold">
-              LinkedIn
-            </button>
+          <div className="grid lg:grid-cols-2 gap-14">
 
-            <button className="border border-white/10 hover:bg-white/10 transition px-8 py-4 rounded-2xl font-semibold">
-              GitHub
-            </button>
+            {/* Left Side */}
+            <div className="space-y-8">
+
+              <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-[30px] p-8">
+
+                <h3 className="text-3xl font-bold mb-8">
+                  Contact Information
+                </h3>
+
+                <div className="space-y-6">
+
+                  {/* Email */}
+                  <a
+                    href="mailto:kazimali1094@gmail.com"
+                    className="flex items-center gap-5 hover:bg-white/5 p-4 rounded-2xl transition duration-300"
+                  >
+
+                    <div className="w-14 h-14 rounded-full bg-orange-400 flex items-center justify-center text-black font-bold">
+                      @
+                    </div>
+
+                    <div>
+                      <p className="text-gray-400 text-sm">
+                        Email
+                      </p>
+
+                      <h4 className="text-lg font-semibold">
+                        kazimali1094@gmail.com
+                      </h4>
+                    </div>
+
+                  </a>
+
+                  {/* WhatsApp */}
+                  <a
+                    href="https://wa.me/916200905205"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-5 hover:bg-white/5 p-4 rounded-2xl transition duration-300"
+                  >
+
+                    <div className="w-14 h-14 rounded-full bg-green-500 flex items-center justify-center text-black font-bold">
+                      WA
+                    </div>
+
+                    <div>
+                      <p className="text-gray-400 text-sm">
+                        WhatsApp
+                      </p>
+
+                      <h4 className="text-lg font-semibold">
+                        +91 6200905205
+                      </h4>
+                    </div>
+
+                  </a>
+                  {/* Instagram */}
+                  <a
+                    href="https://www.instagram.com/kazimalikhan_/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-5 hover:bg-white/5 p-4 rounded-2xl transition duration-300"
+                  >
+
+                    <div className="w-14 h-14 rounded-full bg-pink-500 flex items-center justify-center text-black font-bold">
+                      IG
+                    </div>
+
+                    <div>
+                      <p className="text-gray-400 text-sm">
+                        Instagram
+                      </p>
+
+                      <h4 className="text-lg font-semibold">
+                        @kazimalikhan_
+                      </h4>
+                    </div>
+
+                  </a>
+
+                  {/* GitHub */}
+                  <a
+                    href="https://github.com/kazimalikhan10"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-5 hover:bg-white/5 p-4 rounded-2xl transition duration-300"
+                  >
+
+                    <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center text-black font-bold">
+                      GH
+                    </div>
+
+                    <div>
+                      <p className="text-gray-400 text-sm">
+                        GitHub
+                      </p>
+
+                      <h4 className="text-lg font-semibold">
+                        github.com/kazimalikhan10
+                      </h4>
+                    </div>
+
+                  </a>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            {/* Right Side */}
+            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-[30px] p-8">
+
+              <h3 className="text-3xl font-bold mb-8">
+                Send Message
+              </h3>
+
+              <form
+                action="https://formsubmit.co/kazimali1094@gmail.com"
+                method="POST"
+                className="space-y-6"
+              >
+
+                {/* Disable Captcha */}
+                <input
+                  type="hidden"
+                  name="_captcha"
+                  value="false"
+                />
+
+                {/* Redirect After Submit */}
+                <input
+                  type="hidden"
+                  name="_next"
+                  value="https://kazimali-portfolio.vercel.app"
+                />
+
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Your Name"
+                  required
+                  className="w-full bg-[#0B1727] border border-white/10 rounded-2xl px-6 py-5 outline-none focus:border-orange-400 transition"
+                />
+
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Your Email"
+                  required
+                  className="w-full bg-[#0B1727] border border-white/10 rounded-2xl px-6 py-5 outline-none focus:border-orange-400 transition"
+                />
+
+                <textarea
+                  name="message"
+                  rows="6"
+                  placeholder="Your Message"
+                  required
+                  className="w-full bg-[#0B1727] border border-white/10 rounded-2xl px-6 py-5 outline-none focus:border-orange-400 transition resize-none"
+                ></textarea>
+
+                <button
+                  type="submit"
+                  className="w-full bg-orange-400 hover:bg-orange-300 transition duration-300 text-black py-5 rounded-2xl font-bold text-lg"
+                >
+                  Send Message
+                </button>
+
+              </form>
+
+            </div>
 
           </div>
 
@@ -350,6 +529,66 @@ export default function App() {
 
       </section>
 
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-10 px-6">
+
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+          <div>
+
+            <h2 className="text-2xl font-black text-orange-400 mb-2">
+              Kazim Ali
+            </h2>
+
+            <p className="text-gray-400">
+              Frontend Developer • React Developer • Problem Solver
+            </p>
+
+          </div>
+
+          <div className="flex items-center gap-5">
+
+            <a
+              href="https://github.com/kazimalikhan10"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-orange-400 hover:text-black transition"
+            >
+              GH
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/kazim-ali-khan-"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-orange-400 hover:text-black transition"
+            >
+              IN
+            </a>
+
+            <a
+              href="https://wa.me/916200905205"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-green-500 hover:text-black transition"
+            >
+              WA
+            </a>
+
+            <a
+              href="https://www.instagram.com/kazimalikhan_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-green-500 hover:text-black transition"
+            >
+              IG
+            </a>
+
+          </div>
+
+        </div>
+
+      </footer>
     </div>
   )
 }
