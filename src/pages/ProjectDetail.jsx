@@ -15,6 +15,7 @@ import {
   Reveal,
 } from "../components/MotionPrimitives";
 import { SPRING_BOUNCY } from "../utils/motion";
+import PrintNowPreview from "../components/PrintNowPreview";
 import { PROJECTS } from "../data/portfolio";
 
 export default function ProjectDetail() {
@@ -137,11 +138,17 @@ export default function ProjectDetail() {
                       {project.live}
                     </span>
                   </div>
-                  <img
-                    src={project.image}
-                    alt={`${project.title} full screenshot`}
-                    className="w-full h-auto object-cover"
-                  />
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={`${project.title} full screenshot`}
+                      className="w-full h-auto object-cover"
+                    />
+                  ) : (
+                    <div className="aspect-[16/10] w-full">
+                      <PrintNowPreview />
+                    </div>
+                  )}
                 </motion.div>
               </div>
             </div>
@@ -243,23 +250,60 @@ export default function ProjectDetail() {
               </div>
 
               <div className="lg:col-span-4">
-                <h3 className="text-xl font-extrabold text-ink mb-4">
-                  Tech Used
-                </h3>
-                <div className="flex flex-wrap gap-2.5">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="px-4 py-2 rounded-full font-bold text-sm"
-                      style={{
-                        backgroundColor: project.accentSoft,
-                        color: project.accent,
-                      }}
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
+                {project.techBreakdown ? (
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-extrabold text-ink">
+                      Architecture &amp; Stack
+                    </h3>
+                    {project.techBreakdown.map((group) => (
+                      <div
+                        key={group.label}
+                        className="p-4 rounded-2xl border border-line bg-cream/60"
+                      >
+                        <p
+                          className="text-xs font-extrabold uppercase tracking-wider mb-2.5"
+                          style={{ color: group.color }}
+                        >
+                          {group.label}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {group.items.map((item) => (
+                            <span
+                              key={item}
+                              className="px-3 py-1 rounded-full font-bold text-xs"
+                              style={{
+                                backgroundColor: group.bg,
+                                color: group.color,
+                              }}
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    <h3 className="text-xl font-extrabold text-ink mb-4">
+                      Tech Used
+                    </h3>
+                    <div className="flex flex-wrap gap-2.5">
+                      {project.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="px-4 py-2 rounded-full font-bold text-sm"
+                          style={{
+                            backgroundColor: project.accentSoft,
+                            color: project.accent,
+                          }}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                )}
 
                 <div className="mt-8 p-5 rounded-3xl bg-cream border border-line">
                   <p className="text-xs font-extrabold uppercase tracking-wider text-ink-muted mb-2">

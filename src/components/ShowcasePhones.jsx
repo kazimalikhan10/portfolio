@@ -201,7 +201,7 @@ export default function ShowcasePhones() {
   const [selectedSkill, setSelectedSkill] = useState("react");
 
   // Interactive park pin tooltip for Screen 3
-  const [activePin, setActivePin] = useState("learnsaathi");
+  const [activePin, setActivePin] = useState("printnow");
 
   useEffect(() => {
     if (!timerRunning) return;
@@ -369,7 +369,7 @@ export default function ShowcasePhones() {
                     Project Park
                   </span>
                   <span className="text-[10px] font-bold bg-paper text-ink px-2 py-0.5 rounded-full shadow-sm">
-                    2 live builds
+                    3 live builds
                   </span>
                 </div>
 
@@ -431,13 +431,28 @@ export default function ShowcasePhones() {
                   {/* Pond */}
                   <div className="absolute top-24 right-4 w-12 h-6 rounded-full bg-cobalt/80 border-2 border-white/50" />
 
-                  {/* Interactive Project Pin 1: LearnSaathi */}
+                  {/* Interactive Project Pin 1: PrintNow */}
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.12 }}
+                    whileTap={{ scale: 0.92 }}
+                    onClick={() => setActivePin("printnow")}
+                    className={`absolute top-5 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-md cursor-pointer transition-colors ${
+                      activePin === "printnow"
+                        ? "bg-tangerine text-paper ring-2 ring-white"
+                        : "bg-paper text-ink"
+                    }`}
+                  >
+                    PrintNow
+                  </motion.button>
+
+                  {/* Interactive Project Pin 2: LearnSaathi */}
                   <motion.button
                     type="button"
                     whileHover={{ scale: 1.12 }}
                     whileTap={{ scale: 0.92 }}
                     onClick={() => setActivePin("learnsaathi")}
-                    className={`absolute top-14 left-12 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-md cursor-pointer transition-colors ${
+                    className={`absolute top-16 left-5 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-md cursor-pointer transition-colors ${
                       activePin === "learnsaathi"
                         ? "bg-cobalt text-paper ring-2 ring-white"
                         : "bg-paper text-ink"
@@ -446,15 +461,15 @@ export default function ShowcasePhones() {
                     LearnSaathi
                   </motion.button>
 
-                  {/* Interactive Project Pin 2: CivicFix */}
+                  {/* Interactive Project Pin 3: CivicFix */}
                   <motion.button
                     type="button"
                     whileHover={{ scale: 1.12 }}
                     whileTap={{ scale: 0.92 }}
                     onClick={() => setActivePin("civicfix")}
-                    className={`absolute bottom-20 right-7 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-md cursor-pointer transition-colors ${
+                    className={`absolute bottom-20 right-4 px-2.5 py-1 rounded-full text-[10px] font-extrabold shadow-md cursor-pointer transition-colors ${
                       activePin === "civicfix"
-                        ? "bg-tangerine text-paper ring-2 ring-white"
+                        ? "bg-ink text-paper ring-2 ring-white"
                         : "bg-paper text-ink"
                     }`}
                   >
@@ -465,12 +480,16 @@ export default function ShowcasePhones() {
                   <div className="absolute bottom-3 inset-x-3 bg-paper rounded-2xl p-2.5 shadow-md flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <p className="text-[11px] font-extrabold text-ink truncate">
-                        {activePin === "learnsaathi"
+                        {activePin === "printnow"
+                          ? "PrintNow (New)"
+                          : activePin === "learnsaathi"
                           ? "LearnSaathi (EdTech)"
                           : "CivicFix (SIH Top 5)"}
                       </p>
                       <p className="text-[9px] text-ink-soft truncate">
-                        {activePin === "learnsaathi"
+                        {activePin === "printnow"
+                          ? "QR web printing & Razorpay"
+                          : activePin === "learnsaathi"
                           ? "AI learning for grades 6–12"
                           : "Offline-first civic reporting"}
                       </p>

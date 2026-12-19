@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import ShowcasePhones from "../components/ShowcasePhones";
+import PrintNowPreview from "../components/PrintNowPreview";
 import {
   AnimatedCounter,
   PageTransition,
@@ -263,92 +264,115 @@ export default function Home() {
           </Reveal>
 
           <div className="grid lg:grid-cols-2 gap-7">
-            {PROJECTS.map((project, idx) => (
-              <Reveal key={project.slug} delay={idx * 0.1}>
-                <motion.article
-                  whileHover={{ y: -6 }}
-                  transition={SPRING_BOUNCY}
-                  className="bg-paper border border-line rounded-[36px] overflow-hidden shadow-card-soft flex flex-col h-full group"
+            {PROJECTS.map((project, idx) => {
+              const isSpotlight = idx === 0;
+              return (
+                <Reveal
+                  key={project.slug}
+                  delay={idx * 0.08}
+                  className={isSpotlight ? "lg:col-span-2" : ""}
                 >
-                  {/* Color-framed screenshot stage */}
-                  <div
-                    className="p-5 sm:p-6 relative overflow-hidden"
-                    style={{ backgroundColor: project.accent }}
+                  <motion.article
+                    whileHover={{ y: -6 }}
+                    transition={SPRING_BOUNCY}
+                    className={`bg-paper border border-line rounded-[36px] overflow-hidden shadow-card-soft h-full group ${
+                      isSpotlight
+                        ? "grid lg:grid-cols-12"
+                        : "flex flex-col"
+                    }`}
                   >
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="bg-paper text-ink px-3.5 py-1 rounded-full text-xs font-extrabold">
-                        {project.badge}
-                      </span>
-                      <span className="text-xs font-bold text-paper/90">
-                        {project.year}
-                      </span>
-                    </div>
-                    <Link
-                      to={`/work/${project.slug}`}
-                      className="block rounded-[22px] overflow-hidden border-[3px] border-ink/15 bg-paper aspect-[16/10] shadow-lg"
+                    {/* Color-framed screenshot / preview stage */}
+                    <div
+                      className={`p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between ${
+                        isSpotlight ? "lg:col-span-7" : ""
+                      }`}
+                      style={{ backgroundColor: project.accent }}
                     >
-                      <img
-                        src={project.image}
-                        alt={`${project.title} interface screenshot`}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    </Link>
-                  </div>
-
-                  {/* Card body */}
-                  <div className="p-6 sm:p-8 flex flex-col flex-1">
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm font-bold text-ink-muted mt-1">
-                      {project.subtitle}
-                    </p>
-                    <p className="text-[15px] text-ink-soft leading-relaxed mt-4 flex-1">
-                      {project.summary}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 mt-5">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="text-xs font-bold px-3 py-1.5 rounded-full bg-cream border border-line text-ink"
-                        >
-                          {t}
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="bg-paper text-ink px-3.5 py-1 rounded-full text-xs font-extrabold">
+                          {project.badge}
                         </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3 mt-7 pt-5 border-t border-line">
+                        <span className="text-xs font-bold text-paper/90">
+                          {project.year}
+                        </span>
+                      </div>
                       <Link
                         to={`/work/${project.slug}`}
-                        className="inline-flex items-center gap-1.5 bg-ink text-paper px-5 py-3 rounded-full text-sm font-bold hover:bg-cobalt transition-colors"
+                        className="block rounded-[22px] overflow-hidden border-[3px] border-ink/15 bg-paper aspect-[16/10] shadow-lg"
                       >
-                        Case Study
-                        <ArrowRight size={15} />
+                        {project.image ? (
+                          <img
+                            src={project.image}
+                            alt={`${project.title} interface screenshot`}
+                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                          />
+                        ) : (
+                          <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.02]">
+                            <PrintNowPreview compact />
+                          </div>
+                        )}
                       </Link>
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-cream text-ink px-4 py-3 rounded-full text-sm font-bold hover:bg-marigold transition-colors"
-                      >
-                        Live
-                        <ExternalLink size={14} />
-                      </a>
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${project.title} GitHub repository`}
-                        className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream text-ink hover:bg-ink hover:text-paper transition-colors ml-auto"
-                      >
-                        <FaGithub size={18} />
-                      </a>
                     </div>
-                  </div>
-                </motion.article>
-              </Reveal>
-            ))}
+
+                    {/* Card body */}
+                    <div
+                      className={`p-6 sm:p-8 flex flex-col flex-1 ${
+                        isSpotlight ? "lg:col-span-5 lg:justify-center" : ""
+                      }`}
+                    >
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+                        {project.title}
+                      </h3>
+                      <p className="text-sm font-bold text-ink-muted mt-1">
+                        {project.subtitle}
+                      </p>
+                      <p className="text-[15px] text-ink-soft leading-relaxed mt-4 flex-1">
+                        {project.summary}
+                      </p>
+
+                      <div className="flex flex-wrap gap-2 mt-5">
+                        {project.tech.slice(0, isSpotlight ? 7 : 4).map((t) => (
+                          <span
+                            key={t}
+                            className="text-xs font-bold px-3 py-1.5 rounded-full bg-cream border border-line text-ink"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-3 mt-7 pt-5 border-t border-line">
+                        <Link
+                          to={`/work/${project.slug}`}
+                          className="inline-flex items-center gap-1.5 bg-ink text-paper px-5 py-3 rounded-full text-sm font-bold hover:bg-cobalt transition-colors"
+                        >
+                          Case Study
+                          <ArrowRight size={15} />
+                        </Link>
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 bg-cream text-ink px-4 py-3 rounded-full text-sm font-bold hover:bg-marigold transition-colors"
+                        >
+                          Live
+                          <ExternalLink size={14} />
+                        </a>
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} GitHub repository`}
+                          className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream text-ink hover:bg-ink hover:text-paper transition-colors ml-auto"
+                        >
+                          <FaGithub size={18} />
+                        </a>
+                      </div>
+                    </div>
+                  </motion.article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

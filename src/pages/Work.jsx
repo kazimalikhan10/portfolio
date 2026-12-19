@@ -14,9 +14,10 @@ import {
   SparkleIcon,
 } from "../components/MotionPrimitives";
 import { SPRING_BOUNCY, SPRING_SNAPPY } from "../utils/motion";
+import PrintNowPreview from "../components/PrintNowPreview";
 import { PROJECTS } from "../data/portfolio";
 
-const FILTERS = ["All", "AI & EdTech", "Civic Tech"];
+const FILTERS = ["All", "Full-Stack Web", "AI & EdTech", "Civic Tech"];
 
 export default function Work() {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -106,11 +107,17 @@ export default function Work() {
                       to={`/work/${project.slug}`}
                       className="block rounded-[24px] overflow-hidden border-[3px] border-ink/15 bg-paper aspect-[16/10] shadow-xl"
                     >
-                      <img
-                        src={project.image}
-                        alt={`${project.title} preview`}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
+                      {project.image ? (
+                        <img
+                          src={project.image}
+                          alt={`${project.title} preview`}
+                          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+                      ) : (
+                        <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.02]">
+                          <PrintNowPreview compact />
+                        </div>
+                      )}
                     </Link>
                   </div>
 
