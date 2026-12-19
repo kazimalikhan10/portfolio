@@ -30,7 +30,7 @@ export default function About() {
       <section className="pt-32 sm:pt-36 pb-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           {/* Intro Grid */}
-          <div className="grid lg:grid-cols-12 gap-10 items-center mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16 min-w-0">
             <div className="lg:col-span-5 flex justify-center lg:justify-start">
               <motion.div
                 initial={{ opacity: 0, rotate: -3, scale: 0.94 }}

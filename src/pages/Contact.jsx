@@ -105,18 +105,18 @@ export default function Contact() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start min-w-0">
             {/* Left: Vibrant Channel Cards */}
-            <div className="lg:col-span-5 space-y-4">
+            <div className="lg:col-span-5 space-y-4 min-w-0 w-full">
               {CHANNELS.map((ch, idx) => {
                 const Icon = ch.icon;
                 const isCopied = copiedId === ch.id;
                 return (
-                  <Reveal key={ch.id} delay={idx * 0.05}>
+                  <Reveal key={ch.id} delay={idx * 0.05} className="min-w-0 w-full">
                     <motion.div
                       whileHover={{ x: 5 }}
                       transition={SPRING_BOUNCY}
-                      className="bg-paper border border-line rounded-[26px] p-4 flex items-center gap-4 shadow-sm"
+                      className="bg-paper border border-line rounded-[26px] p-3.5 sm:p-4 flex items-center gap-3 sm:gap-4 shadow-sm w-full min-w-0"
                     >
                       <a
                         href={ch.href}
@@ -126,19 +126,19 @@ export default function Contact() {
                             ? undefined
                             : "noopener noreferrer"
                         }
-                        className="flex items-center gap-4 flex-1 min-w-0 group"
+                        className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0 group"
                       >
                         <span
-                          className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
+                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
                           style={{ backgroundColor: ch.bg, color: ch.text }}
                         >
-                          <Icon size={20} />
+                          <Icon size={19} />
                         </span>
-                        <div className="min-w-0">
-                          <p className="text-xs font-extrabold uppercase tracking-wider text-ink-muted">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-ink-muted">
                             {ch.label}
                           </p>
-                          <p className="font-display font-bold text-[15px] text-ink truncate group-hover:text-cobalt transition-colors">
+                          <p className="font-display font-bold text-sm sm:text-[15px] text-ink truncate group-hover:text-cobalt transition-colors">
                             {ch.value}
                           </p>
                         </div>
@@ -149,7 +149,7 @@ export default function Contact() {
                           type="button"
                           onClick={() => handleCopy(ch.id, ch.copyable)}
                           aria-label={`Copy ${ch.label}`}
-                          className={`px-3 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
+                          className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer shrink-0 ${
                             isCopied
                               ? "bg-park text-paper"
                               : "bg-cream text-ink hover:bg-marigold"
@@ -157,12 +157,12 @@ export default function Contact() {
                         >
                           {isCopied ? (
                             <>
-                              <Check size={13} />
+                              <Check size={12} />
                               Copied
                             </>
                           ) : (
                             <>
-                              <Copy size={13} />
+                              <Copy size={12} />
                               Copy
                             </>
                           )}
@@ -173,24 +173,24 @@ export default function Contact() {
                 );
               })}
 
-              {/* Small Location Card */}
+              {/* Small Location Card — high-contrast cobalt rings */}
               <Reveal delay={0.3}>
-                <div className="relative overflow-hidden bg-cobalt text-paper rounded-[28px] p-6 mt-2">
+                <div className="relative overflow-hidden bg-cobalt text-paper rounded-[28px] p-5 sm:p-6 mt-2 w-full">
                   <ConcentricRings
-                    color1="#1B66FF"
-                    color2="#3E7FFF"
-                    color3="#699EFF"
+                    color1="#0044CC"
+                    color2="#0B50DE"
+                    color3="#195FF0"
                     origin="bottom"
                   />
                   <div className="relative z-10 flex items-center gap-3">
                     <span className="w-10 h-10 rounded-full bg-marigold text-ink flex items-center justify-center shrink-0">
                       <MapPin size={18} />
                     </span>
-                    <div>
-                      <p className="font-display font-extrabold text-base">
+                    <div className="min-w-0">
+                      <p className="font-display font-extrabold text-base text-paper">
                         {PROFILE.location}
                       </p>
-                      <p className="text-xs text-white/80 font-medium">
+                      <p className="text-xs text-white/90 font-medium">
                         Usually replies within 24 hours.
                       </p>
                     </div>
@@ -200,7 +200,7 @@ export default function Contact() {
             </div>
 
             {/* Right: Crisp Message Form */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0 w-full">
               <Reveal delay={0.1}>
                 <div className="bg-paper border border-line rounded-[36px] p-7 sm:p-10 shadow-card-soft">
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-ink mb-2">
@@ -269,7 +269,7 @@ export default function Contact() {
                         id="contact-subject"
                         type="text"
                         name="_subject"
-                        placeholder="Internship opportunity, collaboration, or say hi!"
+                        placeholder="Internship, collaboration, or say hi!"
                         className="w-full bg-cream border-2 border-transparent focus:border-cobalt focus:bg-paper rounded-2xl px-5 py-3.5 text-[15px] font-medium text-ink outline-none transition-colors"
                       />
                     </div>

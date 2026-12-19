@@ -65,7 +65,7 @@ export default function ProjectDetail() {
 
           {/* Vibrant Hero Banner */}
           <div
-            className="relative overflow-hidden rounded-[40px] p-7 sm:p-12 text-paper shadow-card-soft"
+            className="relative overflow-hidden rounded-[32px] sm:rounded-[40px] p-5 sm:p-12 text-paper shadow-card-soft"
             style={{ backgroundColor: project.accent }}
           >
             <ConcentricRings
@@ -74,8 +74,8 @@ export default function ProjectDetail() {
               color3="rgba(255,255,255,0.16)"
               origin="bottom"
             />
-            <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-w-0">
+              <div className="lg:col-span-6 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-5">
                   <span className="bg-paper text-ink px-3.5 py-1 rounded-full text-xs font-extrabold">
                     {project.badge}
@@ -84,7 +84,7 @@ export default function ProjectDetail() {
                     {project.year}
                   </span>
                 </div>
-                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.03]">
+                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.03] break-words">
                   {project.title}
                 </h1>
                 <p className="text-lg sm:text-xl font-bold text-white/90 mt-2">
@@ -123,18 +123,18 @@ export default function ProjectDetail() {
               </div>
 
               {/* Screenshot inside playful browser window */}
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-6 min-w-0">
                 <motion.div
                   initial={{ opacity: 0, y: 20, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.5, ...SPRING_BOUNCY }}
-                  className="bg-paper rounded-[26px] border-[4px] border-ink overflow-hidden shadow-phone"
+                  transition={{ duration: 0.45, ...SPRING_BOUNCY }}
+                  className="bg-paper rounded-[26px] border-[4px] border-ink overflow-hidden shadow-phone w-full max-w-full"
                 >
-                  <div className="flex items-center gap-2 px-4 py-3 bg-cream border-b border-line">
-                    <span className="w-3 h-3 rounded-full bg-coral" />
-                    <span className="w-3 h-3 rounded-full bg-marigold" />
-                    <span className="w-3 h-3 rounded-full bg-park" />
-                    <span className="ml-2 text-[11px] font-mono text-ink-muted truncate">
+                  <div className="flex items-center gap-2 px-4 py-3 bg-cream border-b border-line min-w-0">
+                    <span className="w-3 h-3 rounded-full bg-coral shrink-0" />
+                    <span className="w-3 h-3 rounded-full bg-marigold shrink-0" />
+                    <span className="w-3 h-3 rounded-full bg-park shrink-0" />
+                    <span className="ml-2 text-[11px] font-mono text-ink-muted truncate min-w-0">
                       {project.live}
                     </span>
                   </div>
@@ -225,7 +225,7 @@ export default function ProjectDetail() {
 
           {/* Highlights & Stack */}
           <Reveal delay={0.14} className="mt-8">
-            <div className="bg-paper border border-line rounded-[36px] p-8 sm:p-10 shadow-card-soft grid lg:grid-cols-12 gap-8">
+            <div className="bg-paper border border-line rounded-[32px] sm:rounded-[36px] p-6 sm:p-10 shadow-card-soft grid grid-cols-1 lg:grid-cols-12 gap-8 min-w-0">
               <div className="lg:col-span-8">
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-ink mb-6">
                   What I Built

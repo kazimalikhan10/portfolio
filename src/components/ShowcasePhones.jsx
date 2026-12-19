@@ -239,15 +239,14 @@ export default function ShowcasePhones() {
             </div>
           </div>
 
-          {/* 5 Screens Grid (horizontal scroll on small, 5-column row on desktop) */}
-          <div className="flex lg:grid lg:grid-cols-5 gap-5 lg:gap-4 overflow-x-auto lg:overflow-visible pb-4 lg:pb-2 snap-x snap-mandatory -mx-2 px-2 lg:mx-0 lg:px-0">
+          {/* 5 Screens Grid (clean scrollbar-free swipe on small, 5-column row on desktop) */}
+          <div className="no-scrollbar flex lg:grid lg:grid-cols-5 gap-4 lg:gap-4 overflow-x-auto lg:overflow-visible pb-2 snap-x snap-mandatory -mx-2 px-2 lg:mx-0 lg:px-0">
             {/* 1. COBALT BLUE — Intro Screen */}
             <motion.div
               style={{ y: yUp }}
-              initial={{ opacity: 0, y: 34 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0 }}
+              initial={{ opacity: 1, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0 }}
               className="snap-center"
             >
               <MiniDeviceFrame className="bg-cobalt text-paper">
@@ -291,10 +290,9 @@ export default function ShowcasePhones() {
             {/* 2. MARIGOLD YELLOW — Live Focus Timer Screen */}
             <motion.div
               style={{ y: yDown }}
-              initial={{ opacity: 0, y: 34 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0.08 }}
+              initial={{ opacity: 1, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.06 }}
               className="snap-center"
             >
               <MiniDeviceFrame className="bg-marigold text-ink">
@@ -356,10 +354,9 @@ export default function ShowcasePhones() {
             {/* 3. SKY & PARK GREEN — Interactive Project Park */}
             <motion.div
               style={{ y: yUp }}
-              initial={{ opacity: 0, y: 34 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
+              initial={{ opacity: 1, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.12 }}
               className="snap-center"
             >
               <MiniDeviceFrame className="bg-sky">
@@ -508,10 +505,9 @@ export default function ShowcasePhones() {
             {/* 4. VIVID PARK GREEN — Achievement Badge Screen */}
             <motion.div
               style={{ y: yDown }}
-              initial={{ opacity: 0, y: 34 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0.24 }}
+              initial={{ opacity: 1, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.18 }}
               className="snap-center"
             >
               <MiniDeviceFrame className="bg-park text-paper">
@@ -553,10 +549,9 @@ export default function ShowcasePhones() {
             {/* 5. CRISP WHITE — Interactive Skill Picker Screen */}
             <motion.div
               style={{ y: yUp }}
-              initial={{ opacity: 0, y: 34 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0.32 }}
+              initial={{ opacity: 1, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.24 }}
               className="snap-center"
             >
               <MiniDeviceFrame className="bg-paper text-ink">

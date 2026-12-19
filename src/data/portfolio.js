@@ -192,9 +192,9 @@ export const PROJECTS = [
     accentSoft: "#E6F8EC",
     secondary: "#FF7300",
     badge: "SIH Top 5",
-    image: "/project2.png",
-    live: "https://mdfaijan2003.github.io/Code4Cause-SIH2025/",
-    github: "https://mdfaijan2003.github.io/Code4Cause-SIH2025/",
+    image: "/civicfix-cover.jpg",
+    live: "https://getcivicfix.vercel.app/",
+    github: "https://github.com/kazimalikhan10/CivicFix",
     summary:
       "An offline-first, multilingual civic grievance reporting platform with WhatsApp access, transparent report tracking, and an admin geo-analytics dashboard.",
     problem:

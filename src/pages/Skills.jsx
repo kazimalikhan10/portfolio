@@ -91,7 +91,7 @@ export default function Skills() {
           </div>
 
           {/* Main Interactive Area: Tile Grid + Detail Sidebar + Focus Timer */}
-          <div className="grid lg:grid-cols-12 gap-7 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start min-w-0">
             {/* Selectable Tile Grid (inspired by white card screen!) */}
             <div className="lg:col-span-8 bg-paper border border-line rounded-[36px] p-5 sm:p-7 shadow-card-soft">
               <motion.div

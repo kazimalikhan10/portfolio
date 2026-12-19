@@ -48,8 +48,8 @@ export default function Work() {
               </p>
             </div>
 
-            {/* Sliding Filter Pills */}
-            <div className="inline-flex flex-wrap items-center gap-1.5 bg-paper border border-line rounded-full p-1.5 shadow-sm self-start md:self-auto">
+            {/* Filter Pills — consistent standalone style with /skills */}
+            <div className="flex flex-wrap items-center gap-2 md:justify-end">
               {FILTERS.map((filter) => {
                 const active = activeFilter === filter;
                 return (
@@ -57,8 +57,10 @@ export default function Work() {
                     key={filter}
                     type="button"
                     onClick={() => setActiveFilter(filter)}
-                    className={`relative px-4 py-2 rounded-full text-sm font-bold transition-colors cursor-pointer ${
-                      active ? "text-paper" : "text-ink-soft hover:text-ink"
+                    className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0 ${
+                      active
+                        ? "text-paper"
+                        : "bg-paper border border-line text-ink-soft hover:text-ink"
                     }`}
                   >
                     {active && (
@@ -86,7 +88,7 @@ export default function Work() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -16, scale: 0.98 }}
                   transition={SPRING_BOUNCY}
-                  className="bg-paper border border-line rounded-[38px] overflow-hidden shadow-card-soft grid lg:grid-cols-12 group"
+                  className="bg-paper border border-line rounded-[32px] sm:rounded-[38px] overflow-hidden shadow-card-soft grid grid-cols-1 lg:grid-cols-12 group min-w-0"
                 >
                   {/* Image stage */}
                   <div
@@ -137,16 +139,16 @@ export default function Work() {
                     </p>
 
                     {/* Mini stats */}
-                    <div className="grid grid-cols-3 gap-3 mt-6">
+                    <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-6">
                       {project.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="bg-cream rounded-2xl p-3 border border-line/70"
+                          className="bg-cream rounded-2xl p-2.5 sm:p-3 border border-line/70 min-w-0"
                         >
-                          <p className="font-display font-extrabold text-sm sm:text-base text-ink">
+                          <p className="font-display font-extrabold text-[11px] sm:text-sm md:text-base text-ink leading-tight break-words">
                             {m.value}
                           </p>
-                          <p className="text-[11px] font-semibold text-ink-muted mt-0.5">
+                          <p className="text-[10px] sm:text-[11px] font-semibold text-ink-muted mt-0.5 leading-tight truncate">
                             {m.label}
                           </p>
                         </div>
@@ -164,33 +166,33 @@ export default function Work() {
                       ))}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 mt-8">
+                    <div className="flex items-center gap-2 sm:gap-3 mt-8">
                       <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} transition={SPRING_BOUNCY}>
                         <Link
                           to={`/work/${project.slug}`}
-                          className="inline-flex items-center gap-2 bg-ink text-paper px-6 py-3.5 rounded-full text-sm font-bold hover:bg-cobalt transition-colors"
+                          className="inline-flex items-center gap-1.5 bg-ink text-paper px-4 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold hover:bg-cobalt transition-colors whitespace-nowrap"
                         >
-                          Read Case Study
-                          <ArrowRight size={16} />
+                          Case Study
+                          <ArrowRight size={15} />
                         </Link>
                       </motion.div>
                       <a
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 bg-cream text-ink px-5 py-3.5 rounded-full text-sm font-bold hover:bg-marigold transition-colors"
+                        className="inline-flex items-center gap-1.5 bg-cream text-ink px-4 sm:px-5 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold hover:bg-marigold transition-colors whitespace-nowrap"
                       >
                         Live Demo
-                        <ExternalLink size={15} />
+                        <ExternalLink size={14} />
                       </a>
                       <a
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${project.title} GitHub`}
-                        className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-cream text-ink hover:bg-ink hover:text-paper transition-colors"
+                        className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-cream text-ink hover:bg-ink hover:text-paper transition-colors shrink-0 ml-auto sm:ml-0"
                       >
-                        <FaGithub size={19} />
+                        <FaGithub size={18} />
                       </a>
                     </div>
                   </div>

@@ -37,7 +37,7 @@ export default function Home() {
         />
 
         <div className="max-w-6xl mx-auto relative z-10">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center min-w-0">
             {/* Left Copy */}
             <div className="lg:col-span-7">
               <motion.div
@@ -275,9 +275,9 @@ export default function Home() {
                   <motion.article
                     whileHover={{ y: -6 }}
                     transition={SPRING_BOUNCY}
-                    className={`bg-paper border border-line rounded-[36px] overflow-hidden shadow-card-soft h-full group ${
+                    className={`bg-paper border border-line rounded-[32px] sm:rounded-[36px] overflow-hidden shadow-card-soft h-full group min-w-0 ${
                       isSpotlight
-                        ? "grid lg:grid-cols-12"
+                        ? "grid grid-cols-1 lg:grid-cols-12"
                         : "flex flex-col"
                     }`}
                   >
@@ -341,31 +341,31 @@ export default function Home() {
                         ))}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 mt-7 pt-5 border-t border-line">
+                      <div className="flex items-center gap-2 sm:gap-3 mt-7 pt-5 border-t border-line">
                         <Link
                           to={`/work/${project.slug}`}
-                          className="inline-flex items-center gap-1.5 bg-ink text-paper px-5 py-3 rounded-full text-sm font-bold hover:bg-cobalt transition-colors"
+                          className="inline-flex items-center gap-1.5 bg-ink text-paper px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold hover:bg-cobalt transition-colors whitespace-nowrap"
                         >
                           Case Study
-                          <ArrowRight size={15} />
+                          <ArrowRight size={14} />
                         </Link>
                         <a
                           href={project.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 bg-cream text-ink px-4 py-3 rounded-full text-sm font-bold hover:bg-marigold transition-colors"
+                          className="inline-flex items-center gap-1.5 bg-cream text-ink px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold hover:bg-marigold transition-colors whitespace-nowrap"
                         >
                           Live
-                          <ExternalLink size={14} />
+                          <ExternalLink size={13} />
                         </a>
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${project.title} GitHub repository`}
-                          className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-cream text-ink hover:bg-ink hover:text-paper transition-colors ml-auto"
+                          className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-cream text-ink hover:bg-ink hover:text-paper transition-colors ml-auto shrink-0"
                         >
-                          <FaGithub size={18} />
+                          <FaGithub size={17} />
                         </a>
                       </div>
                     </div>
