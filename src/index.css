@@ -1,15 +1,146 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  /* Warm Cream Canvas & Crisp Neutrals */
+  --color-cream: #FAF7F0;
+  --color-cream-deep: #F1ECE0;
+  --color-paper: #FFFFFF;
+  --color-ink: #121417;
+  --color-ink-soft: #4B525C;
+  --color-ink-muted: #767E8A;
+  --color-line: #E6E0D3;
+
+  /* Live Vibrant Brand Colors (inspired by joyful flat-color product design) */
+  --color-cobalt: #0055FF;
+  --color-cobalt-dark: #0041C4;
+  --color-cobalt-ring-1: #1F6AFF;
+  --color-cobalt-ring-2: #4283FF;
+  --color-cobalt-ring-3: #6DA1FF;
+
+  --color-marigold: #FFB800;
+  --color-marigold-light: #FFD043;
+  --color-marigold-deep: #E5A100;
+
+  --color-park: #00AE38;
+  --color-park-bright: #0CC949;
+  --color-park-dark: #008A2C;
+  --color-meadow: #2EC947;
+
+  --color-sky: #25A9FF;
+  --color-sky-light: #63C7FF;
+
+  --color-tangerine: #FF7300;
+  --color-tangerine-light: #FF943D;
+
+  --color-coral: #FF4655;
+  --color-berry: #7C3AED;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
-body {
-  margin: 0;
-  font-family: Inter, sans-serif;
-  background: #081120;
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: #FFB800;
+    color: #121417;
+  }
 }
 
-* {
-  box-sizing: border-box;
+/* Tactile playful shadows (crisp, zero muddy glow) */
+.shadow-tactile {
+  box-shadow: 0 6px 0 0 rgba(18, 20, 23, 0.08), 0 14px 32px -10px rgba(18, 20, 23, 0.12);
+}
+
+.shadow-tactile-ink {
+  box-shadow: 0 5px 0 0 #121417;
+}
+
+.shadow-card-soft {
+  box-shadow: 0 2px 0 0 rgba(18, 20, 23, 0.05), 0 18px 40px -20px rgba(18, 20, 23, 0.16);
+}
+
+.shadow-phone {
+  box-shadow: 0 26px 50px -18px rgba(18, 20, 23, 0.28), 0 6px 14px -4px rgba(18, 20, 23, 0.12);
+}
+
+/* Subtle paper dot grid texture for warmth */
+.bg-dots-warm {
+  background-image: radial-gradient(rgba(18, 20, 23, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Infinite smooth marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-slow {
+    animation: none;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1ECE0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9C1B0;
+  border-radius: 9999px;
+  border: 2px solid #F1ECE0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0055FF;
 }
